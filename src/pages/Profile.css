@@ -1,0 +1,376 @@
+.profile-page {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.profile-header {
+  text-align: left;
+}
+
+.profile-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #132238;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.35rem;
+}
+
+.profile-header p {
+  color: #5A6475;
+  font-size: 0.95rem;
+}
+
+.profile-content {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  align-items: flex-start;
+}
+
+.profile-card {
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  min-width: 290px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-avatar {
+  font-size: 2.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.profile-info {
+  width: 100%;
+  text-align: center;
+}
+
+.profile-info h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #132238;
+}
+
+.profile-role {
+  color: #104596;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.profile-details {
+  margin-top: 1rem;
+  width: 100%;
+  border-top: 1px solid #E2E5EC;
+  padding-top: 0.75rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #5A6475;
+  font-size: 0.88rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #F5F6F8;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-item label {
+  font-weight: 600;
+  color: #1E2430;
+}
+
+.detail-item span {
+  word-break: break-word;
+  text-align: right;
+}
+
+.profile-actions {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.edit-btn,
+.save-btn {
+  background-color: #104596 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 5px;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  width: 100%;
+}
+
+.edit-btn:hover,
+.save-btn:hover:not(:disabled) {
+  background-color: #104596 !important;
+  opacity: 0.86;
+}
+
+.save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.save-btn,
+.cancel-btn {
+  flex: 1;
+}
+
+.cancel-btn {
+  background-color: #F5F6F8 !important;
+  color: #1E2430 !important;
+  border: 1px solid #CBD2DF !important;
+  border-radius: 5px;
+  padding: 0.8rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background-color: #F5F6F8 !important;
+  opacity: 0.78;
+}
+
+.profile-sections {
+  flex: 1;
+  width: 100%;
+}
+
+.section-card {
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.section-tabs {
+  display: flex;
+  background: #F5F6F8;
+  border: 1px solid #E2E5EC;
+  border-radius: 6px;
+  padding: 4px;
+  margin-bottom: 1.75rem;
+}
+
+.tab {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5A6475;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.tab.active {
+  background: #ffffff !important;
+  color: #104596;
+  box-shadow: 0 1px 3px rgba(19, 34, 56, 0.08);
+}
+
+.tab:hover:not(.active) {
+  color: #104596;
+  opacity: 0.8;
+}
+
+.section-content h4 {
+  font-size: 1.05rem;
+  color: #132238;
+  margin-bottom: 1.35rem;
+  font-weight: 700;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #1E2430;
+  font-size: 0.88rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid #CBD2DF;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1E2430;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3B65B8;
+}
+
+.form-input:disabled {
+  background-color: #F5F6F8;
+  color: #5A6475;
+  cursor: not-allowed;
+}
+
+.form-input::placeholder {
+  color: #B0B7C3;
+}
+
+/* Teléfono con selector de código de área */
+.phone-input-wrapper {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid #CBD2DF;
+  border-radius: 5px;
+  background-color: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.phone-input-wrapper:focus-within:not(.disabled) {
+  border-color: #3B65B8;
+}
+
+.phone-input-wrapper.disabled {
+  background-color: #F5F6F8;
+}
+
+.phone-prefix-select {
+  width: 86px;
+  flex: 0 0 86px;
+  border: none;
+  border-right: 1px solid #CBD2DF;
+  border-radius: 0;
+  background-color: #F5F6F8;
+  padding: 0.8rem 0.55rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1E2430;
+  cursor: pointer;
+  outline: none;
+}
+
+.phone-prefix-select:disabled {
+  color: #5A6475;
+  cursor: not-allowed;
+}
+
+.phone-number-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  background-color: #ffffff;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1E2430;
+  outline: none;
+}
+
+.phone-number-input:disabled {
+  background-color: #F5F6F8;
+  color: #5A6475;
+  cursor: not-allowed;
+}
+
+.password-note {
+  background: #F5F6F8;
+  border: 1px solid #CBD2DF;
+  border-left: 3px solid #104596;
+  border-radius: 5px;
+  padding: 0.8rem 1rem;
+}
+
+.password-note p {
+  margin: 0;
+  color: #1E2430;
+  font-size: 0.88rem;
+}
+
+.error-message {
+  background-color: #FEF2F2;
+  color: #DF0012;
+  border: 1px solid #FECACA;
+  padding: 0.5rem 0.8rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-content {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .profile-card {
+    max-width: 100%;
+    min-width: auto;
+    width: 100%;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-card {
+    padding: 1.25rem;
+  }
+
+  .section-tabs {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

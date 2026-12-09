@@ -1,0 +1,207 @@
+.register-page {
+  width: 100%;
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #ffffff;
+  padding: 3.5rem 1.25rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 520px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.register-header {
+  text-align: left;
+  margin-bottom: 1.75rem;
+}
+
+.register-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #132238;
+  letter-spacing: -0.5px;
+  margin: 0 0 0.85rem 0;
+}
+
+.register-header p {
+  color: #1e2430;
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.register-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.register-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+}
+
+.register-form .form-group label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #1e2430;
+}
+
+.register-form .form-input,
+.register-form select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #cbd2df;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1e2430;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.register-form .form-input::placeholder {
+  color: #b0b7c3;
+}
+
+.register-form .form-input:focus,
+.register-form select:focus {
+  outline: none;
+  border-color: #3B65B8;
+}
+
+.register-form select option {
+  color: #1e2430;
+  background-color: #ffffff;
+}
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-wrapper .form-input {
+  padding-right: 2.75rem;
+}
+
+.toggle-password-btn,
+.toggle-password-btn:hover,
+.toggle-password-btn:focus {
+  position: absolute;
+  right: 0.85rem;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  cursor: pointer;
+}
+
+.toggle-password-btn:hover {
+  opacity: 0.65;
+}
+
+/* Botón azul exacto de la captura de Crear cuenta con hover minimalista por opacidad */
+.register-btn {
+  margin-top: 0.6rem;
+  width: 100%;
+  background-color: #3B65B8 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 5px;
+  padding: 0.95rem 1.2rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.register-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.register-btn:hover:not(:disabled) {
+  background-color: #3B65B8 !important;
+  opacity: 0.86;
+}
+
+.register-form .error-message {
+  background-color: #fef2f2;
+  color: #df0012;
+  border: 1px solid #fecaca;
+  padding: 0.55rem 0.85rem;
+  border-radius: 5px;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.register-footer {
+  margin-top: 1.15rem;
+  text-align: center;
+  color: #1e2430;
+  font-size: 0.88rem;
+}
+
+.login-link {
+  color: #1e2430;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.login-link:hover {
+  color: #1e2430;
+  opacity: 0.65;
+}
+
+/* Selector de región + teléfono en una misma línea */
+.phone-input-wrapper {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid #cbd2df;
+  border-radius: 5px;
+  background-color: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.phone-input-wrapper:focus-within {
+  border-color: #3B65B8;
+}
+
+.phone-prefix-select {
+  border: none !important;
+  border-right: 1px solid #e2e5ec !important;
+  border-radius: 0 !important;
+  background-color: #f8f9fb;
+  padding: 0.85rem 0.75rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #1e2430;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.phone-input-wrapper .phone-number-input {
+  border: none !important;
+  border-radius: 0 !important;
+  flex: 1;
+}

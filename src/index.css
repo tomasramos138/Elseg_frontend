@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --elseg-blue: #104596;
+  --elseg-blue-mid: #3B65B8;
+  --elseg-blue-dark: #0B326E;
+  --elseg-navy: #132238;
+  --elseg-yellow: #FFF000;
+  --elseg-yellow-hover: #e6d800;
+  --elseg-white: #FFFFFF;
+  --elseg-gray-light: #F5F6F8;
+  --elseg-border: #CBD2DF;
+  --elseg-text: #1E2430;
+  --elseg-text-muted: #5A6475;
+
+  /* Colores de tarjetas de categorías */
+  --cat-green: #006B2D;
+  --cat-purple: #594D9E;
+  --cat-red: #DF0012;
+  --cat-magenta: #8E1A7A;
+  --cat-yellow: #FFF000;
+  --cat-blue: #104596;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--elseg-text);
+  background-color: var(--elseg-white);
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover,
+button:focus,
+button:focus-visible {
+  outline: none;
+}
+
+/* Header y navegación: fondo siempre transparente, solo se opaca ligeramente al pasar el cursor */
+.elseg-header a:hover,
+.elseg-header button:hover,
+.elseg-header button:focus,
+.elseg-header .action-btn:hover,
+.elseg-header .cart-btn:hover,
+.elseg-header .nav-links a:hover,
+.elseg-header .mobile-menu-trigger:hover,
+.elseg-header .close-drawer-btn:hover,
+.elseg-header .account-dropdown a:hover,
+.elseg-header .account-dropdown button:hover {
+  background-color: transparent !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  opacity: 0.7;
+}

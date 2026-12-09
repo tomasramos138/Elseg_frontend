@@ -1,0 +1,144 @@
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  background-color: var(--elseg-blue);
+  overflow: hidden;
+  user-select: none;
+}
+
+.hero-slides-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  transition:
+    opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.95s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.85s ease;
+  z-index: 1;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.hero-slide-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Flechas laterales */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  color: var(--elseg-navy);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: 0.75;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-carousel:hover .hero-arrow {
+  opacity: 1;
+}
+
+.hero-arrow:hover {
+  background: var(--elseg-white);
+  color: var(--elseg-blue);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.hero-arrow.left {
+  left: 20px;
+}
+
+.hero-arrow.right {
+  right: 20px;
+}
+
+/* Contador superior derecho */
+.hero-counter {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  z-index: 10;
+  background: rgba(6, 14, 33, 0.45);
+  color: var(--elseg-white);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Indicadores inferiores (puntos) */
+.hero-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.hero-dot.active {
+  width: 28px;
+  background: var(--elseg-yellow);
+}
+
+/* Ajuste de altura en pantallas medianas y móviles */
+@media (max-width: 960px) {
+  .hero-carousel {
+    height: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-carousel {
+    height: 220px;
+  }
+
+  .hero-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}

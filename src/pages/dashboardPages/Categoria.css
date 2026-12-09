@@ -1,0 +1,351 @@
+.categorias-container {
+  max-width: 760px;
+  width: 100%;
+  margin: 2.5rem auto;
+  padding: 2.25rem;
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.categorias-loading,
+.categorias-empty {
+  text-align: center;
+  color: #5A6475;
+  padding: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.categorias-header {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.categorias-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #132238;
+  letter-spacing: -0.4px;
+  margin-bottom: 0.25rem;
+}
+
+.categorias-subtitle {
+  color: #5A6475;
+  font-size: 0.92rem;
+}
+
+.search-container {
+  margin-bottom: 1.5rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #CBD2DF;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1E2430;
+  background-color: #F5F6F8;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3B65B8;
+  background-color: #ffffff;
+}
+
+.search-input::placeholder {
+  color: #8D96A5;
+}
+
+.categorias-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.categoria-card {
+  padding: 1rem 1.2rem;
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.categoria-card:hover {
+  border-color: #3B65B8;
+}
+
+.categoria-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #E2E5EC;
+  background: #F5F6F8;
+  flex-shrink: 0;
+}
+
+.categoria-info {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.categoria-nombre {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #132238;
+  margin-bottom: 0.2rem;
+}
+
+.categoria-descripcion {
+  font-size: 0.88rem;
+  color: #5A6475;
+}
+
+.categoria-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.categoria-edit,
+.categoria-delete {
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+  font-size: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.categoria-edit {
+  color: #104596;
+}
+
+.categoria-delete {
+  color: #DF0012;
+}
+
+.categoria-edit:hover,
+.categoria-delete:hover:not(:disabled) {
+  opacity: 0.65;
+}
+
+.categoria-delete:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nueva-categoria {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #E2E5EC;
+}
+
+.nueva-categoria-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #132238;
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.form-categoria {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #1E2430;
+}
+
+.form-categoria input[type="text"] {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid #CBD2DF;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1E2430;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.form-categoria input[type="text"]:focus {
+  outline: none;
+  border-color: #3B65B8;
+}
+
+.form-categoria .file-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px dashed #CBD2DF;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: #5A6475;
+  background-color: #F5F6F8;
+  cursor: pointer;
+}
+
+.form-categoria .file-input::file-selector-button {
+  background-color: #104596;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.45rem 0.85rem;
+  margin-right: 0.85rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.form-categoria .file-input::file-selector-button:hover {
+  opacity: 0.86;
+}
+
+.imagen-preview-wrapper {
+  margin-top: 0.5rem;
+}
+
+.imagen-preview {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #CBD2DF;
+}
+
+.submit-btn {
+  margin-top: 0.4rem;
+  background-color: #104596 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 5px;
+  padding: 0.9rem 1.2rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #104596 !important;
+  opacity: 0.86;
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modal de edición unificado */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 34, 56, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.modal h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #132238;
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.modal-actions button {
+  padding: 0.75rem 1.25rem;
+  border-radius: 5px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.modal-actions button[type="button"] {
+  background: #F5F6F8 !important;
+  color: #1E2430 !important;
+  border: 1px solid #CBD2DF !important;
+}
+
+.modal-actions button[type="submit"] {
+  background: #104596 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.modal-actions button:hover:not(:disabled) {
+  opacity: 0.84;
+}
+
+.error-message {
+  background-color: #FEF2F2;
+  color: #DF0012;
+  border: 1px solid #FECACA;
+  padding: 0.45rem 0.75rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .categorias-container {
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+
+  .categorias-title {
+    font-size: 1.65rem;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}

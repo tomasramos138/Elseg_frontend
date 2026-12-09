@@ -1,0 +1,141 @@
+.product-carousel-section {
+  padding: 48px 0;
+}
+
+.section-heading {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--elseg-text);
+  margin-bottom: 24px;
+}
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.product-carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 8px 4px;
+  width: 100%;
+}
+
+.product-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-card-slot {
+  flex: 0 0 280px;
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  z-index: 10;
+  background: var(--elseg-white);
+  border: 1px solid var(--elseg-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--elseg-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.carousel-nav-btn:hover {
+  color: var(--elseg-blue);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  transform: scale(1.06);
+}
+
+.carousel-nav-btn.left {
+  left: -18px;
+}
+
+.carousel-nav-btn.right {
+  right: -18px;
+}
+
+.elseg-prod-card {
+  background: var(--elseg-white);
+  border: 1px solid var(--elseg-border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.elseg-prod-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.elseg-prod-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--elseg-gray-light);
+  overflow: hidden;
+}
+
+.elseg-prod-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.elseg-prod-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.elseg-prod-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--elseg-text);
+}
+
+.elseg-prod-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--elseg-blue);
+}
+
+.elseg-prod-cta {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--elseg-blue);
+}
+
+@media (max-width: 600px) {
+  .carousel-card-slot {
+    flex: 0 0 240px;
+  }
+}
+
+.product-carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.carousel-card-slot {
+  flex: 0 0 260px;
+  width: 260px;
+  max-width: 260px;
+  min-width: 0;
+}

@@ -1,0 +1,54 @@
+.quienes-somos-page {
+  width: 100%;
+  background-color: var(--elseg-white, #FFFFFF);
+  padding: 4rem 1.5rem 5.5rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.quienes-somos-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.quienes-somos-title {
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: var(--elseg-navy, #132238);
+  letter-spacing: -0.5px;
+  margin: 0 0 3rem 0;
+}
+
+.quienes-somos-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.quienes-somos-content p {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--elseg-text, #1E2430);
+}
+
+.quienes-somos-content strong {
+  font-weight: 700;
+  color: var(--elseg-text, #1E2430);
+}
+
+@media (max-width: 768px) {
+  .quienes-somos-page {
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  .quienes-somos-title {
+    font-size: 1.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .quienes-somos-content p {
+    font-size: 0.92rem;
+  }
+}

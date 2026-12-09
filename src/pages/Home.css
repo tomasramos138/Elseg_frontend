@@ -1,0 +1,158 @@
+/* Tira de beneficios */
+.benefits-strip {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--elseg-border);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.benefit-icon {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.benefit-item strong {
+  font-size: 0.92rem;
+  color: var(--elseg-text);
+}
+
+.benefit-item small {
+  font-size: 0.78rem;
+  color: var(--elseg-text-muted);
+}
+
+/* Tarjetas de Categorías */
+.categories-cards-section {
+  padding: 40px 0 64px;
+}
+
+.categories-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 20px;
+}
+
+.category-color-card {
+  border-radius: 14px;
+  padding: 12px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-color-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.category-card-inner-box {
+  background: var(--elseg-gray-light);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.category-initial {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--elseg-blue);
+}
+
+.category-card-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+/* Banner CTA WhatsApp */
+.cta-whatsapp-banner {
+  background-color: var(--elseg-blue);
+  color: var(--elseg-white);
+  padding: 56px 20px;
+  text-align: center;
+}
+
+.cta-banner-content h2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cta-banner-content p {
+  font-size: 0.98rem;
+  opacity: 0.9;
+  margin-bottom: 26px;
+}
+
+.cta-yellow-btn {
+  display: inline-block;
+  background-color: var(--elseg-yellow);
+  color: var(--elseg-navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 32px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.cta-yellow-btn:hover {
+  background-color: var(--elseg-yellow-hover);
+}
+
+@media (max-width: 860px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.benefit-icon-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  margin-bottom: 0.4rem;
+}
+
+.category-color-card {
+  transition: opacity 0.2s ease;
+}
+
+.category-color-card:hover {
+  opacity: 0.88;
+}
+
+.category-card-inner-box {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

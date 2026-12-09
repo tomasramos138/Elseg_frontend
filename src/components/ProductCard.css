@@ -1,0 +1,109 @@
+.elseg-product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  font-family: 'Montserrat', sans-serif;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.elseg-product-card:hover {
+  border-color: #3B65B8;
+}
+
+.elseg-product-card-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #F2F3F5;
+  border-bottom: 1px solid #E2E5EC;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elseg-product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.elseg-product-card-placeholder {
+  color: #8D96A5;
+  font-size: 0.85rem;
+}
+
+.elseg-product-card-body {
+  padding: 1.15rem 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.elseg-product-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #132238;
+  margin: 0;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.elseg-product-card-price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #104596;
+  margin: 0.1rem 0 0.35rem;
+  line-height: 1.1;
+}
+
+.elseg-product-card-link {
+  margin-top: auto;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #104596;
+  transition: opacity 0.2s ease;
+}
+
+.elseg-product-card:hover .elseg-product-card-link {
+  opacity: 0.78;
+}
+
+.elseg-product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  font-family: 'Montserrat', sans-serif;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.elseg-product-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #132238;
+  margin: 0;
+  line-height: 1.35;
+  height: 2.7em; /* Fuerza siempre el espacio exacto de 2 líneas */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}

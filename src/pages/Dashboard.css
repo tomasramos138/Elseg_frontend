@@ -1,0 +1,234 @@
+.dashboard-page {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.dashboard-header {
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #132238;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.35rem;
+}
+
+.dashboard-header p {
+  color: #5A6475;
+  font-size: 0.95rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  color: #132238;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #E2E5EC;
+  text-align: left;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 8px;
+  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  transition: opacity 0.2s ease;
+}
+
+.metric-card:hover {
+  opacity: 0.88;
+}
+
+.metric-icon {
+  font-size: 1.75rem;
+  color: #104596;
+  background: #F5F6F8;
+  border: 1px solid #E2E5EC;
+  border-radius: 8px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metric-content {
+  text-align: left;
+}
+
+.metric-content h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.88rem;
+  color: #5A6475;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #132238;
+  margin: 0;
+}
+
+.chart-section {
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-section h2 {
+  margin-bottom: 1rem;
+  text-align: left;
+  color: #132238;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.action-card {
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 8px;
+  padding: 1.4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: #132238;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.action-card:hover {
+  background: #ffffff;
+  color: #104596;
+  border-color: #104596;
+  opacity: 0.82;
+}
+
+.action-icon {
+  font-size: 1.65rem;
+  color: #104596;
+}
+
+.action-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.module-card {
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 8px;
+  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  text-decoration: none;
+  color: #132238;
+  text-align: left;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.module-card:hover {
+  background: #ffffff;
+  color: #132238;
+  border-color: #104596;
+  opacity: 0.82;
+}
+
+.module-content h3 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #104596;
+}
+
+.module-content p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #5A6475;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid,
+  .actions-grid,
+  .modules-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-page {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.85rem;
+  }
+
+  .metrics-grid,
+  .actions-grid,
+  .modules-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metric-card,
+  .action-card,
+  .module-card {
+    padding: 1.15rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .metrics-grid,
+  .actions-grid,
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+}

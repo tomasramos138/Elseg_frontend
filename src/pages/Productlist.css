@@ -1,0 +1,202 @@
+.container {
+  font-family: 'Montserrat', sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 2.25rem 1.5rem 4rem;
+}
+
+.container-centered {
+  font-family: 'Montserrat', sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.catalog-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #E2E5EC;
+}
+
+.header {
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: #132238;
+  margin: 0;
+}
+
+.results-count {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #5A6475;
+}
+
+/* Barra minimalista de filtros */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filter-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #5A6475;
+  letter-spacing: 0.3px;
+}
+
+.filter-control {
+  height: 38px;
+  padding: 0 0.85rem;
+  border: 1px solid #CBD2DF;
+  border-radius: 5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #1E2430;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.filter-control:focus {
+  outline: none;
+  border-color: #3B65B8;
+}
+
+.category-select {
+  min-width: 220px;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'><path fill='%235A6475' d='M2 0L0 2h4zm0 5L0 3h4z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.6rem auto;
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.price-input {
+  width: 118px;
+}
+
+.price-input::placeholder {
+  color: #8D96A5;
+  font-weight: 400;
+}
+
+.price-separator {
+  color: #8D96A5;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.clear-filters-btn {
+  height: 38px;
+  padding: 0 0.9rem;
+  background: transparent !important;
+  border: 1px solid #CBD2DF !important;
+  border-radius: 5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #104596 !important;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.clear-filters-btn:hover {
+  opacity: 0.72;
+}
+
+/* Grilla de productos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.message {
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: #5A6475;
+  padding: 3rem 0;
+}
+
+.error-message {
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: #DF0012;
+  padding: 3rem 0;
+}
+
+.spinner {
+  border: 3px solid #E2E5EC;
+  border-left-color: #104596;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  animation: spin 0.9s linear infinite;
+  margin: 1.5rem auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .catalog-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .header {
+    font-size: 1.55rem;
+  }
+
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .category-select,
+  .price-input,
+  .clear-filters-btn {
+    width: 100%;
+  }
+
+  .price-inputs {
+    width: 100%;
+  }
+
+  .price-input {
+    flex: 1;
+  }
+}

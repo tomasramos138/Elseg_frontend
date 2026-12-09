@@ -1,0 +1,358 @@
+.stock-container {
+  max-width: 1060px;
+  width: 100%;
+  margin: 2.5rem auto;
+  padding: 2.25rem;
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.gestion-header {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.stock-container h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #132238;
+  letter-spacing: -0.4px;
+  margin-bottom: 0.25rem;
+}
+
+.gestion-subtitle {
+  color: #5A6475;
+  font-size: 0.92rem;
+}
+
+.search-container {
+  margin-bottom: 1.5rem;
+}
+
+.stock-container .search-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #CBD2DF;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1E2430;
+  background-color: #F5F6F8;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.stock-container .search-input:focus {
+  outline: none;
+  border-color: #3B65B8;
+  background-color: #ffffff;
+}
+
+.stock-container .search-input::placeholder {
+  color: #8D96A5;
+}
+
+.stock-table-container {
+  overflow-x: auto;
+  border: 1px solid #E2E5EC;
+  border-radius: 6px;
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.stock-table th,
+.stock-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #E2E5EC;
+  color: #1E2430;
+}
+
+.stock-table th {
+  background-color: #F5F6F8;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: #132238;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.stock-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.stock-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.stock-table tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+.product-name-cell {
+  font-weight: 600;
+  color: #132238;
+}
+
+.inactivo {
+  background-color: #FAFAFA;
+  opacity: 0.78;
+}
+
+.stock-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  background-color: #F5F6F8;
+  border: 1px solid #CBD2DF;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #132238;
+}
+
+.estado-activo {
+  color: #104596;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.estado-inactivo {
+  color: #DF0012;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.stock-container .product-edit {
+  background: transparent !important;
+  border: none !important;
+  color: #104596;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.stock-container .product-edit:hover {
+  opacity: 0.65;
+}
+
+/* Switch Alta / Baja */
+.role-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #5A6475;
+}
+
+.role-checkbox input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.role-checkbox label {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+  background-color: #CBD2DF;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.role-checkbox label::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.role-checkbox input:checked + label {
+  background-color: #104596;
+}
+
+.role-checkbox input:checked + label::after {
+  transform: translateX(20px);
+}
+
+/* Modal de edición unificado */
+.stock-container .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 34, 56, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.stock-container .modal {
+  background: #ffffff;
+  border: 1px solid #CBD2DF;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.stock-container .modal h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #132238;
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.form-producto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stock-container .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+}
+
+.stock-container .form-group label {
+  font-weight: 500;
+  color: #1E2430;
+  font-size: 0.88rem;
+}
+
+.form-producto input,
+.form-producto select,
+.form-producto textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid #CBD2DF;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1E2430;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.form-producto textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.form-producto input:focus,
+.form-producto select:focus,
+.form-producto textarea:focus {
+  outline: none;
+  border-color: #3B65B8;
+}
+
+.stock-container .modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.stock-container .modal-actions button {
+  padding: 0.75rem 1.25rem;
+  border-radius: 5px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.stock-container .modal-actions button[type="button"] {
+  background: #F5F6F8 !important;
+  color: #1E2430 !important;
+  border: 1px solid #CBD2DF !important;
+}
+
+.stock-container .modal-actions button[type="submit"] {
+  background: #104596 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.stock-container .modal-actions button:hover:not(:disabled) {
+  opacity: 0.84;
+}
+
+.stock-container .modal-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stock-container .error-message {
+  background-color: #FEF2F2;
+  color: #DF0012;
+  border: 1px solid #FECACA;
+  padding: 0.45rem 0.75rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.no-productos,
+.loading,
+.error {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #5A6475;
+  padding: 2rem 0;
+}
+
+@media (max-width: 700px) {
+  .stock-container {
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+
+  .stock-container h1 {
+    font-size: 1.65rem;
+  }
+
+  .stock-table th,
+  .stock-table td {
+    padding: 0.65rem 0.6rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stock-container .modal-actions {
+    flex-direction: column;
+  }
+
+  .stock-container .modal-actions button {
+    width: 100%;
+  }
+}
