@@ -4,6 +4,11 @@ import './SearchDropdown.css';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
 
+const resolveImageUrl = (img) => {
+  if (!img || typeof img !== 'string') return null;
+  return img.startsWith('http') ? img : `${API_URL}/public/imagenes/${img}`;
+};
+
 const formatPrice = (price) => {
   const num = Number(price ?? 0);
   return Number.isInteger(num)
@@ -34,11 +39,11 @@ export const SearchDropdown = ({
         <>
           <ul className="search-dropdown-list">
             {previewItems.map((prod) => {
-              const imgSrc = prod.imagen
-                ? prod.imagen.startsWith('http')
-                  ? prod.imagen
-                  : `${API_URL}/public/imagenes/${prod.imagen}`
-                : null;
+              const firstImage =
+                Array.isArray(prod.imagenes) && prod.imagenes.length > 0
+                  ? prod.imagenes[0]
+                  : prod.imagen;
+              const imgSrc = resolveImageUrl(firstImage);
 
               return (
                 <li key={prod.id}>

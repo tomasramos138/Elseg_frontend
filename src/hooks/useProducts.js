@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import axiosInstance from "../axiosConfig";
 import { useAuth } from "../hooks/useAuth";
 
-
 const getProducts = async () => {
   const response = await axiosInstance.get("/api/producto");
   return response.data.data;
@@ -27,7 +26,7 @@ const serchProductsByPrecio = async (min, max) => {
     params: { min, max },
   });
   return response.data.data;
-}
+};
 
 const getTotalStock = async () => {
   const response = await axiosInstance.get("/api/producto/stockTotal");
@@ -56,20 +55,24 @@ const createProduct = async (producto) => {
   }
 };
 
-const uploadImage = async (imageFile) => {
+const uploadImages = async (imageFiles) => {
   try {
     const formData = new FormData();
-    formData.append('imagen', imageFile);
-    
+    const filesArray = Array.from(imageFiles);
+
+    filesArray.forEach((file) => {
+      formData.append("imagenes", file);
+    });
+
     const response = await axiosInstance.post("/api/producto/imagen", formData, {
       headers: {
-        'Content-Type': 'multipart/form-data' 
-      }
+        "Content-Type": "multipart/form-data",
+      },
     });
-    return response.data;
+    return response.data; // Devuelve { message, filenames: [...] }
   } catch (error) {
-    console.error("Error al subir imagen:", error);
-    alert("Error al subir la imagen");
+    console.error("Error al subir imágenes:", error);
+    alert("Error al subir las imágenes");
     throw error;
   }
 };
@@ -77,14 +80,13 @@ const uploadImage = async (imageFile) => {
 function useProducts() {
   const { token } = useAuth();
   const { data: products, isError, error, isLoading, refetch } = useQuery({
-    queryKey: ["products",token],
+    queryKey: ["products"],
     queryFn: getProducts,
-    enabled: !!token,
   });
 
   const { data: totalStock, refetch: refetchStock } = useQuery({
-    queryKey: ["totalStock",token],
-    queryFn: getTotalStock, 
+    queryKey: ["totalStock", token],
+    queryFn: getTotalStock,
     enabled: !!token,
   });
 
@@ -98,7 +100,8 @@ function useProducts() {
     refetchStock,
     createProduct,
     updateProduct,
-    uploadImage,
+    uploadImages,
+    uploadImage: uploadImages,
     searchProductsByName,
     searchProductsByCategoria,
     serchProductsByPrecio,

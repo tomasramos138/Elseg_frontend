@@ -4,14 +4,23 @@ import './ProductCard.css';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
 
+const resolveImageUrl = (img) => {
+  if (!img || typeof img !== 'string') return null;
+  return img.startsWith('http') ? img : `${API_URL}/public/imagenes/${img}`;
+};
+
 export const ProductCard = ({ product }) => {
   if (!product) return null;
 
-  const imageUrl = product.imagen
-    ? product.imagen.startsWith('http')
-      ? product.imagen
-      : `${API_URL}/public/imagenes/${product.imagen}`
-    : null;
+  const imagesList =
+    Array.isArray(product.imagenes) && product.imagenes.length > 0
+      ? product.imagenes
+      : product.imagen
+      ? [product.imagen]
+      : [];
+
+  const primaryImage = resolveImageUrl(imagesList[0]);
+  const secondaryImage = resolveImageUrl(imagesList[1]);
 
   const priceNumber = Number(product.precio ?? 0);
   const formattedPrice = Number.isInteger(priceNumber)
@@ -20,14 +29,24 @@ export const ProductCard = ({ product }) => {
 
   return (
     <Link to={`/products/${product.id}`} className="elseg-product-card">
-      <div className="elseg-product-card-media">
-        {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt={product.name}
-            className="elseg-product-card-img"
-            loading="lazy"
-          />
+      <div className={`elseg-product-card-media ${secondaryImage ? 'has-secondary' : ''}`}>
+        {primaryImage ? (
+          <>
+            <img
+              src={primaryImage}
+              alt={product.name}
+              className="elseg-product-card-img primary"
+              loading="lazy"
+            />
+            {secondaryImage && (
+              <img
+                src={secondaryImage}
+                alt={`${product.name} - vista alternativa`}
+                className="elseg-product-card-img secondary"
+                loading="lazy"
+              />
+            )}
+          </>
         ) : (
           <div className="elseg-product-card-placeholder">Sin imagen</div>
         )}

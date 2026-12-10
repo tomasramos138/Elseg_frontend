@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import axiosInstance from "../axiosConfig";
-import { useAuth } from "../hooks/useAuth";
 
 const getCategoria = async () => {
   const response = await axiosInstance.get("/api/categoria");
@@ -69,12 +68,9 @@ const updateCategoria = async (id, categoriaData) => {
 };
 
 function useCategoria() {
-  const { token } = useAuth();
-
   const { data, isError, error, isLoading, refetch } = useQuery({
     queryKey: ["categorias"],
     queryFn: getCategoria,
-    enabled: !!token,
   });
 
   return {

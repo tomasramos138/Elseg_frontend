@@ -4,36 +4,38 @@ import "./NuevosProductos.css";
 import useCategoria from "../../hooks/useCategoria";
 
 const NuevoProducto = () => {
-  const { createProduct, uploadImage } = useProducts();
-  const {categorias, isLoading: loadingCategorias, isError: categoriasError, error} = useCategoria();
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting }, } = useForm();
-  
+  const { createProduct, uploadImages } = useProducts();
+  const { categorias, isLoading: loadingCategorias, isError: categoriasError, error } = useCategoria();
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm();
 
   const onSubmit = async (data) => {
     try {
-      //1)Subir la imagen si existe
-      let imageUrl = "";
-      if (data.imagen && data.imagen[0]) {
-        const uploadResult = await uploadImage(data.imagen[0]);
-        imageUrl = `${import.meta.env.VITE_API_URL}/public/imagenes/${uploadResult.filename}`;
+      // 1) Subir las imágenes si existen
+      let imageUrls = [];
+      if (data.imagenes && data.imagenes.length > 0) {
+        const uploadResult = await uploadImages(data.imagenes);
+        const baseUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+        imageUrls = (uploadResult.filenames || []).map(
+          (filename) => `${baseUrl}/public/imagenes/${filename}`
+        );
       }
 
-      //2)Preparar el objeto producto
+      // 2) Preparar el objeto producto
       const productoData = {
         name: data.name,
         descripcion: data.descripcion,
         categoria: Number(data.categoria),
         precio: parseFloat(String(data.precio).replace(",", ".")),
-        imagen: imageUrl,
+        imagenes: imageUrls,
         stock: Number(data.stock),
         estado: true,
       };
 
-      //3)Crear producto
+      // 3) Crear producto
       await createProduct(productoData);
       alert("Producto creado con éxito");
 
-      //4)Resetear formulario
+      // 4) Resetear formulario
       reset();
     } catch (error) {
       console.error("Error al crear producto:", error);
@@ -75,9 +77,9 @@ const NuevoProducto = () => {
             </p>
           ) : (
             <select
-              {...register("categoria", { 
+              {...register("categoria", {
                 required: "Debe seleccionar una categoría",
-                validate: value => value !== "" || "Debe seleccionar una categoría"
+                validate: (value) => value !== "" || "Debe seleccionar una categoría",
               })}
             >
               <option value="">Seleccione una categoría</option>
@@ -107,8 +109,13 @@ const NuevoProducto = () => {
         </div>
 
         <div className="form-group">
-          <label>Imagen:</label>
-          <input type="file" {...register("imagen")} accept="image/*" />
+          <label>Imágenes:</label>
+          <input
+            type="file"
+            {...register("imagenes")}
+            accept="image/*"
+            multiple
+          />
         </div>
 
         <div className="form-group">
@@ -125,8 +132,8 @@ const NuevoProducto = () => {
           {errors.stock && <p className="error-message">{errors.stock.message}</p>}
         </div>
 
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           disabled={isSubmitting || loadingCategorias || categoriasError}
         >
           {isSubmitting ? "Creando..." : "Crear Producto"}

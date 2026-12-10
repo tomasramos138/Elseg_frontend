@@ -6,11 +6,17 @@ import "./ProductDetail.css";
 
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/$/, "");
 
+const resolveImageUrl = (img) => {
+  if (!img || typeof img !== "string") return null;
+  return img.startsWith("http") ? img : `${API_URL}/public/imagenes/${img}`;
+};
+
 function ProductDetail() {
   const { id } = useParams();
   const { addToCart } = useCart() || {};
 
   const [product, setProduct] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [addedFeedback, setAddedFeedback] = useState(false);
@@ -25,6 +31,7 @@ function ProductDetail() {
         const response = await axiosInstance.get(`/api/producto/${id}`);
         if (isMounted) {
           setProduct(response.data.data);
+          setSelectedIndex(0);
         }
       } catch (err) {
         console.error("Error al cargar el producto:", err);
@@ -63,11 +70,25 @@ function ProductDetail() {
     );
   }
 
-  const imageUrl = product.imagen
-    ? product.imagen.startsWith("http")
-      ? product.imagen
-      : `${API_URL}/public/imagenes/${product.imagen}`
-    : null;
+  const rawImages =
+    Array.isArray(product.imagenes) && product.imagenes.length > 0
+      ? product.imagenes
+      : product.imagen
+      ? [product.imagen]
+      : [];
+
+  const images = rawImages.map(resolveImageUrl).filter(Boolean);
+  const safeIndex = selectedIndex < images.length ? selectedIndex : 0;
+  const currentImage = images[safeIndex] || null;
+  const hasMultipleImages = images.length > 1;
+
+  const handlePrevImage = () => {
+    setSelectedIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  };
+
+  const handleNextImage = () => {
+    setSelectedIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+  };
 
   const priceNumber = Number(product.precio ?? 0);
   const formattedPrice = Number.isInteger(priceNumber)
@@ -102,16 +123,59 @@ function ProductDetail() {
         </nav>
 
         <div className="product-detail-layout">
-          <div className="detail-gallery">
+          <div className={`detail-gallery ${hasMultipleImages ? "with-thumbs" : ""}`}>
+            {hasMultipleImages && (
+              <div className="detail-thumbs-col">
+                {images.map((imgUrl, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={`detail-thumb-btn ${idx === safeIndex ? "active" : ""}`}
+                    onClick={() => setSelectedIndex(idx)}
+                    aria-label={`Ver imagen ${idx + 1}`}
+                  >
+                    <img src={imgUrl} alt={`${product.name} ${idx + 1}`} />
+                  </button>
+                ))}
+              </div>
+            )}
+
             <div className="detail-main-image-box">
-              {imageUrl ? (
+              {hasMultipleImages && (
+                <span className="detail-image-counter">
+                  {safeIndex + 1} / {images.length}
+                </span>
+              )}
+
+              {currentImage ? (
                 <img
-                  src={imageUrl}
+                  src={currentImage}
                   alt={product.name}
                   className="detail-main-image"
                 />
               ) : (
                 <div className="detail-no-image">Sin imagen disponible</div>
+              )}
+
+              {hasMultipleImages && (
+                <>
+                  <button
+                    type="button"
+                    className="detail-gallery-arrow prev"
+                    onClick={handlePrevImage}
+                    aria-label="Imagen anterior"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    className="detail-gallery-arrow next"
+                    onClick={handleNextImage}
+                    aria-label="Imagen siguiente"
+                  >
+                    ›
+                  </button>
+                </>
               )}
             </div>
           </div>

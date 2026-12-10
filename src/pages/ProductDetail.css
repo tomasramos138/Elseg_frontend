@@ -44,19 +44,67 @@
 
 .product-detail-layout {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
+  grid-template-columns: 1.05fr 1.15fr;
   gap: 3rem;
   align-items: start;
 }
 
+/* Galería con miniaturas + imagen principal */
 .detail-gallery {
   position: sticky;
   top: 150px;
   z-index: 1;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.detail-thumbs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 62px;
+  flex-shrink: 0;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.detail-thumb-btn {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  background-color: #F4F5F7 !important;
+  border: 1.5px solid #E2E5EC !important;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.detail-thumb-btn:hover {
+  opacity: 0.85;
+}
+
+.detail-thumb-btn.active {
+  border-color: #104596 !important;
+  background-color: #ffffff !important;
+}
+
+.detail-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .detail-main-image-box {
-  width: 100%;
+  position: relative;
+  flex: 1;
+  min-width: 0;
   aspect-ratio: 1 / 1;
   background-color: #F4F5F7;
   border: 1px solid #E2E5EC;
@@ -65,13 +113,26 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 1.5rem;
+  padding: 0;
+}
+
+.detail-image-counter {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #5A6475;
+  background-color: rgba(255, 255, 255, 0.78);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  z-index: 2;
 }
 
 .detail-main-image {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
@@ -80,6 +141,41 @@
   font-size: 0.9rem;
 }
 
+.detail-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid #CBD2DF !important;
+  color: #132238 !important;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 0 2px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 2;
+}
+
+.detail-main-image-box:hover .detail-gallery-arrow {
+  opacity: 1;
+}
+
+.detail-gallery-arrow.prev {
+  left: 0.75rem;
+}
+
+.detail-gallery-arrow.next {
+  right: 0.75rem;
+}
+
+/* Información derecha */
 .detail-info {
   text-align: left;
   display: flex;
@@ -186,6 +282,18 @@
 
   .detail-gallery {
     position: static;
+    flex-direction: column-reverse;
+  }
+
+  .detail-thumbs-col {
+    flex-direction: row;
+    width: 100%;
+    max-height: none;
+    overflow-x: auto;
+  }
+
+  .detail-gallery-arrow {
+    opacity: 1;
   }
 
   .detail-title {

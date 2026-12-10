@@ -1,6 +1,8 @@
 .elseg-product-card {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100%;
   background-color: #ffffff;
   border: 1px solid #CBD2DF;
   border-radius: 10px;
@@ -8,14 +10,17 @@
   text-decoration: none;
   color: inherit;
   font-family: 'Montserrat', sans-serif;
-  transition: border-color 0.2s ease, opacity 0.2s ease;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .elseg-product-card:hover {
   border-color: #3B65B8;
+  box-shadow: 0 6px 18px rgba(19, 34, 56, 0.08);
 }
 
 .elseg-product-card-media {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   background-color: #F2F3F5;
@@ -32,6 +37,34 @@
   object-fit: cover;
   object-position: center;
   display: block;
+  transform: scale(1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* La imagen principal queda siempre sólida debajo para evitar que transparente el fondo */
+.elseg-product-card-img.primary {
+  opacity: 1;
+  z-index: 1;
+}
+
+.elseg-product-card-img.secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 2;
+}
+
+/* Si tiene segunda imagen: entra nítida por encima sin apagar la primera */
+.elseg-product-card:hover .elseg-product-card-media.has-secondary .elseg-product-card-img.secondary {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+/* Si solo tiene una imagen: hace un zoom sutil para que el hover siga teniendo respuesta visual */
+.elseg-product-card:hover .elseg-product-card-media:not(.has-secondary) .elseg-product-card-img.primary {
+  transform: scale(1.03);
 }
 
 .elseg-product-card-placeholder {
@@ -55,9 +88,11 @@
   color: #132238;
   margin: 0;
   line-height: 1.35;
+  height: 2.7em;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  word-break: break-word;
 }
 
 .elseg-product-card-price {
@@ -73,37 +108,9 @@
   font-size: 0.92rem;
   font-weight: 500;
   color: #104596;
-  transition: opacity 0.2s ease;
+  transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .elseg-product-card:hover .elseg-product-card-link {
-  opacity: 0.78;
-}
-
-.elseg-product-card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  background-color: #ffffff;
-  border: 1px solid #CBD2DF;
-  border-radius: 10px;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  font-family: 'Montserrat', sans-serif;
-  transition: border-color 0.2s ease, opacity 0.2s ease;
-}
-
-.elseg-product-card-title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #132238;
-  margin: 0;
-  line-height: 1.35;
-  height: 2.7em; /* Fuerza siempre el espacio exacto de 2 líneas */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  word-break: break-word;
+  color: #3B65B8;
 }
