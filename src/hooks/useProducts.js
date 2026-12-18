@@ -55,6 +55,18 @@ const createProduct = async (producto) => {
   }
 };
 
+const removeProduct = async (id) => {
+  try {
+    const response = await axiosInstance.delete(`/api/producto/${id}`);
+    alert("Producto eliminado con éxito");
+    return response.data;
+  } catch (error) {
+    console.error("Error al eliminar producto:", error);
+    alert("Error al eliminar el producto");
+    throw error;
+  }
+};
+
 const uploadImages = async (imageFiles) => {
   try {
     const formData = new FormData();
@@ -100,6 +112,7 @@ function useProducts() {
     refetchStock,
     createProduct,
     updateProduct,
+    removeProduct,
     uploadImages,
     uploadImage: uploadImages,
     searchProductsByName,

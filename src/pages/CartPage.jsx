@@ -7,6 +7,11 @@ import "./CartPage.css";
 
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/$/, "");
 
+const resolveImageUrl = (img) => {
+  if (!img || typeof img !== "string") return null;
+  return img.startsWith("http") ? img : `${API_URL}/public/imagenes/${img}`;
+};
+
 const formatMoney = (amount) =>
   Number(amount ?? 0).toLocaleString("es-AR", { minimumFractionDigits: 2 });
 
@@ -101,11 +106,11 @@ const CartPage = ({ isOpen, onClose }) => {
             <>
               <div className="cart-items-list">
                 {cart.map((item) => {
-                  const imgSrc = item.imagen
-                    ? item.imagen.startsWith("http")
-                      ? item.imagen
-                      : `${API_URL}/public/imagenes/${item.imagen}`
-                    : null;
+                  const firstImage =
+                    Array.isArray(item.imagenes) && item.imagenes.length > 0
+                      ? item.imagenes[0]
+                      : item.imagen;
+                  const imgSrc = resolveImageUrl(firstImage);
 
                   return (
                     <div key={item.id} className="cart-item">

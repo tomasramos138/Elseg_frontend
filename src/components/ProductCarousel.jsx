@@ -8,7 +8,9 @@ export const ProductCarousel = ({ title = 'Stock inmediato', products: propProdu
   const { products: hookProducts = [], isLoading } = useProducts();
 
   const items = propProducts ?? hookProducts;
-  const activeProducts = items.filter((prod) => prod.estado !== false);
+  const activeProducts = items.filter(
+    (prod) => prod.estado !== false && Number(prod.stock) > 0
+  );
 
   const scrollTrack = (direction) => {
     if (!trackRef.current) return;

@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import Navbar from "../Navbar";
 import { Footer } from "../Footer";
 import CartPage from "../../pages/CartPage";
+import WhatsAppButton from "../WhatsAppButton";
 
 const MainLayout = () => {
   const [showCart, setShowCart] = useState(false);
@@ -18,6 +19,8 @@ const MainLayout = () => {
       <Footer />
 
       <CartPage isOpen={showCart} onClose={() => setShowCart(false)} />
+
+      <WhatsAppButton />
     </div>
   );
 };

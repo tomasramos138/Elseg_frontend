@@ -45,7 +45,7 @@ export const Footer = () => {
           <h4>Ayuda</h4>
           <ul>
             <li><a href="https://wa.me/5493400657226" target="_blank" rel="noreferrer">Consultas por WhatsApp</a></li>
-            <li><Link to="/products/profile">Mi cuenta</Link></li>
+            <li><Link to="/profile">Mi cuenta</Link></li>
             <li><Link to="/products">Catálogo</Link></li>
           </ul>
         </div>

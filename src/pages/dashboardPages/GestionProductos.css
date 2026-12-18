@@ -141,6 +141,25 @@
   opacity: 0.65;
 }
 
+.stock-container .product-delete {
+  background: transparent !important;
+  border: none !important;
+  color: #DF0012;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.stock-container .product-delete:hover:not(:disabled) {
+  opacity: 0.65;
+}
+
+.stock-container .product-delete:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 /* Switch Alta / Baja */
 .role-checkbox {
   display: flex;

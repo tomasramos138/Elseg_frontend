@@ -6,13 +6,22 @@ import EditProductModal from "../../components/EditProductModal";
 import "./GestionProductos.css";
 
 const Gestion_productos = () => {
-  const { products = [], isLoading, isError, updateProduct, refetchProducts, searchProductsByName } = useProducts();
+  const {
+    products = [],
+    isLoading,
+    isError,
+    updateProduct,
+    removeProduct,
+    refetchProducts,
+    searchProductsByName,
+  } = useProducts();
   const { categorias, isLoading: isLoadingCategorias } = useCategoria();
 
   const { register, watch } = useForm();
   const [searchResults, setSearchResults] = useState(null);
   const [editingProduct, setEditingProduct] = useState(null);
   const [isProcessingUpdate, setIsProcessingUpdate] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const searchTerm = watch("searchTerm") || "";
   const displayedProducts = searchTerm.trim() ? (searchResults || []) : products;
@@ -46,6 +55,22 @@ const Gestion_productos = () => {
     } catch (error) {
       console.error("Error cambiando estado:", error);
       alert("Error al cambiar el estado del producto");
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("¿Eliminar este producto?")) return;
+    try {
+      setIsDeleting(true);
+      await removeProduct(id);
+      refetchProducts();
+      if (searchResults) {
+        setSearchResults((prev) => prev.filter((item) => item.id !== id));
+      }
+    } catch (err) {
+      console.error("Error al eliminar producto:", err);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -107,6 +132,7 @@ const Gestion_productos = () => {
                 <th>Estado</th>
                 <th>Alta / Baja</th>
                 <th>Editar</th>
+                <th>Eliminar</th>
               </tr>
             </thead>
             <tbody>
@@ -144,6 +170,17 @@ const Gestion_productos = () => {
                       title="Editar producto"
                     >
                       ✎
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      className="product-delete"
+                      onClick={() => handleDelete(producto.id)}
+                      disabled={isDeleting}
+                      title="Eliminar producto"
+                    >
+                      ✖
                     </button>
                   </td>
                 </tr>

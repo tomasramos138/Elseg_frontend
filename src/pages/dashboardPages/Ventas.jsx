@@ -68,7 +68,6 @@ const Ventas = () => {
                 <th>ID</th>
                 <th>Fecha</th>
                 <th>Cliente</th>
-                <th>Distribuidor</th>
                 <th>Total</th>
                 <th>Acciones</th>
               </tr>
@@ -81,13 +80,6 @@ const Ventas = () => {
                     <td className="venta-fecha">{formatDate(venta.fecha)}</td>
                     <td className="venta-cliente">
                       {venta.cliente?.name || 'N/A'} {venta.cliente?.apellido || ''}
-                      <br />
-                      <small>Zona: {venta.cliente?.zona?.name || 'Sin zona'}</small>
-                    </td>
-                    <td className="venta-distribuidor">
-                      {venta.distribuidor?.name || 'N/A'} {venta.distribuidor?.apellido || ''}
-                      <br />
-                      <small>Entrega: ${venta.distribuidor?.valorEntrega?.toFixed(2) || '0.00'}</small>
                     </td>
                     <td className="venta-total">${venta.total?.toFixed(2)}</td>
                     <td>
@@ -99,7 +91,7 @@ const Ventas = () => {
 
                   {expandedRows[venta.id] && (
                     <tr className="venta-detalles">
-                      <td colSpan="6">
+                      <td colSpan="5">
                         <h4>Productos:</h4>
                         {venta.itemsVenta && venta.itemsVenta.length > 0 ? (
                           <ul className="productos-list">

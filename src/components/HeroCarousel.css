@@ -1,10 +1,19 @@
 .hero-carousel {
   position: relative;
-  width: 100%;
-  height: 460px;
-  background-color: var(--elseg-blue);
-  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   user-select: none;
+}
+
+.hero-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  line-height: 0;
+  font-size: 0;
+  background-color: transparent;
 }
 
 .hero-slides-track {
@@ -18,7 +27,7 @@
   inset: 0;
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.03);
+  transform: scale(1.02);
   transition:
     opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1),
     transform 0.95s cubic-bezier(0.4, 0, 0.2, 1),
@@ -65,10 +74,11 @@
   justify-content: center;
   padding: 0;
   opacity: 0.75;
+  cursor: pointer;
   transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-.hero-carousel:hover .hero-arrow {
+.hero-viewport:hover .hero-arrow {
   opacity: 1;
 }
 
@@ -97,48 +107,77 @@
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.8rem;
+  line-height: 1.2;
   font-weight: 600;
 }
 
-/* Indicadores inferiores (puntos) */
+/* Indicadores debajo de la imagen */
 .hero-dots {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
   display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 8px;
+  padding: 12px 0 4px;
 }
 
 .hero-dot {
   width: 10px;
   height: 10px;
+  padding: 0;
   border-radius: 999px;
   border: none;
-  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  background-color: #CBD2DF;
   transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.hero-dot:hover {
+  background-color: #8D96A5;
 }
 
 .hero-dot.active {
   width: 28px;
-  background: var(--elseg-yellow);
+  background-color: #104596;
 }
 
-/* Ajuste de altura en pantallas medianas y móviles */
+/* Ajustes en pantallas medianas y móviles */
 @media (max-width: 960px) {
-  .hero-carousel {
-    height: 340px;
+  .hero-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-arrow.left {
+    left: 12px;
+  }
+
+  .hero-arrow.right {
+    right: 12px;
   }
 }
 
 @media (max-width: 600px) {
-  .hero-carousel {
-    height: 220px;
+  .hero-arrow {
+    width: 32px;
+    height: 32px;
   }
 
-  .hero-arrow {
-    width: 34px;
-    height: 34px;
+  .hero-arrow.left {
+    left: 8px;
+  }
+
+  .hero-arrow.right {
+    right: 8px;
+  }
+
+  .hero-counter {
+    top: 10px;
+    right: 12px;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  .hero-dots {
+    padding: 10px 0 2px;
   }
 }

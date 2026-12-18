@@ -1,6 +1,6 @@
 import { useAuth } from "../hooks/useAuth";
 import { Navigate } from 'react-router-dom';
-import AuthLayout from './layouts/AuthLayout';
+import MainLayout from './layouts/MainLayout';
 
 /**
 *
@@ -41,7 +41,7 @@ const ProtectedRoute = ({ allowedRoles, children }) => {
  // 3. Si está autenticado y tiene el rol correcto, renderiza los hijos.
  // Usamos 'children' directamente para mayor flexibilidad.
  // Si se usa como elemento de <Route>, se puede usar <Outlet /> para rutas anidadas.
- return children ? children : <AuthLayout />;
+ return children ? children : <MainLayout />;
 };
 
 export default ProtectedRoute;
