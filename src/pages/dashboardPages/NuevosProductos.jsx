@@ -14,9 +14,8 @@ const NuevoProducto = () => {
       let imageUrls = [];
       if (data.imagenes && data.imagenes.length > 0) {
         const uploadResult = await uploadImages(data.imagenes);
-        const baseUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
         imageUrls = (uploadResult.filenames || []).map(
-          (filename) => `${baseUrl}/public/imagenes/${filename}`
+          (filename) => `/public/imagenes/${filename}`
         );
       }
 
@@ -144,4 +143,3 @@ const NuevoProducto = () => {
 };
 
 export default NuevoProducto;
-

@@ -6,6 +6,14 @@ import "./Categoria.css";
 
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/$/, "");
 
+const resolveCategoryImageUrl = (img) => {
+  if (!img || typeof img !== "string") return null;
+  if (img.startsWith("http")) return img;
+  if (img.startsWith("/public/")) return `${API_URL}${img}`;
+  if (img.startsWith("public/")) return `${API_URL}/${img}`;
+  return `${API_URL}/public/imagenes_categorias/${img.replace(/^\//, "")}`;
+};
+
 function NuevaCategoria() {
   const {
     categorias = [],
@@ -68,7 +76,7 @@ function NuevaCategoria() {
       const file = data.imagen?.[0];
       if (file) {
         const uploadRes = await uploadImage(file);
-        imagenUrl = `${API_URL}/public/imagenes_categorias/${uploadRes.filename}`;
+        imagenUrl = `/public/imagenes_categorias/${uploadRes.filename}`;
       }
 
       await createCategoria({
@@ -106,7 +114,7 @@ function NuevaCategoria() {
       const file = data.imagen?.[0];
       if (file) {
         const uploadRes = await uploadImage(file);
-        imagenUrl = `${API_URL}/public/imagenes_categorias/${uploadRes.filename}`;
+        imagenUrl = `/public/imagenes_categorias/${uploadRes.filename}`;
       }
 
       await updateCategoria(editingCategory.id, {
@@ -148,7 +156,7 @@ function NuevaCategoria() {
           <div key={cat.id} className="categoria-card">
             {cat.imagen && (
               <img
-                src={cat.imagen}
+                src={resolveCategoryImageUrl(cat.imagen)}
                 alt={cat.name}
                 className="categoria-thumb"
                 loading="lazy"

@@ -6,7 +6,10 @@ const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replac
 
 const resolveImageUrl = (img) => {
   if (!img || typeof img !== 'string') return null;
-  return img.startsWith('http') ? img : `${API_URL}/public/imagenes/${img}`;
+  if (img.startsWith('http')) return img;
+  if (img.startsWith('/public/')) return `${API_URL}${img}`;
+  if (img.startsWith('public/')) return `${API_URL}/${img}`;
+  return `${API_URL}/public/imagenes/${img.replace(/^\//, '')}`;
 };
 
 const formatPrice = (price) => {

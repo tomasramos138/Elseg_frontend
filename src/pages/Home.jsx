@@ -8,6 +8,14 @@ import './Home.css';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
 
+const resolveCategoryImageUrl = (img) => {
+  if (!img || typeof img !== 'string') return null;
+  if (img.startsWith('http')) return img;
+  if (img.startsWith('/public/')) return `${API_URL}${img}`;
+  if (img.startsWith('public/')) return `${API_URL}/${img}`;
+  return `${API_URL}/public/imagenes_categorias/${img.replace(/^\//, '')}`;
+};
+
 const BENEFITS = [
   {
     img: `${API_URL}/public/Otras_imagenes/0001.png`,
@@ -80,11 +88,7 @@ const Home = () => {
             {categorias.map((cat, idx) => {
               const palette = CATEGORY_COLORS[idx % CATEGORY_COLORS.length];
               const catName = cat.name || cat.nombre || 'Categoría';
-              const catImage = cat.imagen
-                ? cat.imagen.startsWith('http')
-                  ? cat.imagen
-                  : `${API_URL}/public/imagenes_categorias/${cat.imagen}`
-                : null;
+              const catImage = resolveCategoryImageUrl(cat.imagen);
 
               return (
                 <Link
