@@ -7,6 +7,7 @@ import useCategoria from '../hooks/useCategoria';
 import './Home.css';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+const WHATSAPP_NUMBER = import.meta.env.WHATSAPP_NUMBER;
 
 const resolveCategoryImageUrl = (img) => {
   if (!img || typeof img !== 'string') return null;
@@ -129,7 +130,7 @@ const Home = () => {
             Escribinos por WhatsApp y te pasamos precio y disponibilidad. Atención directa, sin intermediarios.
           </p>
           <a
-            href="https://wa.me/5493400657226"
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noreferrer"
             className="cta-yellow-btn"

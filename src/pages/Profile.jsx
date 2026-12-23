@@ -211,7 +211,7 @@ const Profile = () => {
                         inputMode="numeric"
                         className="phone-number-input"
                         disabled={!editMode}
-                        placeholder="Ej: 3400657226"
+                        placeholder="Ingresá tu número"
                         {...register("telefono", editMode ? {
                           validate: (value) => {
                             const limpio = value?.trim();

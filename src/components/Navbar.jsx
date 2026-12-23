@@ -8,6 +8,8 @@ import SearchDropdown from './SearchDropdown';
 import './Navbar.css';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+const WHATSAPP_NUMBER = import.meta.env.WHATSAPP_NUMBER;
+const WHATSAPP_DISPLAY = import.meta.env.WHATSAPP_DISPLAY;
 
 const UserIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -54,7 +56,7 @@ export const Navbar = ({ onOpenCart }) => {
     : cart.reduce((acc, item) => acc + (item.quantity || item.cantidad || 1), 0);
 
   // Esconder barra superior y compactar navbar al bajar en la página
-useEffect(() => {
+  useEffect(() => {
     let ticking = false;
 
     const handleScroll = () => {
@@ -151,13 +153,13 @@ useEffect(() => {
             />
             Envíos a todo el país · Retiro en planta
           </span>
-          <a href="https://wa.me/5493400657226" target="_blank" rel="noreferrer" className="topbar-item">
+          <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="topbar-item">
             <img
               src={`${API_URL}/public/Otras_imagenes/0004.png`}
               alt="WhatsApp"
               className="topbar-icon"
             />
-            WhatsApp 3400 657226
+            WhatsApp {WHATSAPP_DISPLAY}
           </a>
         </div>
       </div>

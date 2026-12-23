@@ -78,16 +78,6 @@
   transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-.hero-viewport:hover .hero-arrow {
-  opacity: 1;
-}
-
-.hero-arrow:hover {
-  background: var(--elseg-white);
-  color: var(--elseg-blue);
-  transform: translateY(-50%) scale(1.08);
-}
-
 .hero-arrow.left {
   left: 20px;
 }
@@ -131,9 +121,6 @@
   transition: width 0.35s ease, background-color 0.35s ease;
 }
 
-.hero-dot:hover {
-  background-color: #8D96A5;
-}
 
 .hero-dot.active {
   width: 28px;
@@ -180,4 +167,23 @@
   .hero-dots {
     padding: 10px 0 2px;
   }
+}
+
+/* Evita que una regla global (ej: a:hover) ponga opaco el carrusel */
+.hero-carousel:hover,
+.hero-viewport:hover,
+.hero-slide:hover,
+.hero-slide-link:hover,
+.hero-slide-img:hover {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Hover únicamente en las flechas */
+.hero-arrow:hover {
+  opacity: 1;
+  background: var(--elseg-white, #ffffff);
+  color: #104596;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }

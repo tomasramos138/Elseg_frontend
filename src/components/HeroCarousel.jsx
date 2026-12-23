@@ -3,20 +3,20 @@ import { Link } from 'react-router-dom';
 import './HeroCarousel.css';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+const WHATSAPP_NUMBER = import.meta.env.WHATSAPP_NUMBER;
 
 const SLIDE_CONFIGS = [
   {
     id: 1,
     baseName: 'C1',
     alt: 'Asesoramiento técnico sin compromiso - ELSEG',
-    link: 'https://wa.me/5493400657226',
+    link: `https://wa.me/${WHATSAPP_NUMBER}`,
     isExternal: true,
   },
   {
     id: 2,
     baseName: 'C2',
     alt: 'Ofertas y stock inmediato - ELSEG',
-    link: '/products',
     isExternal: false,
   },
   {
@@ -50,7 +50,6 @@ const resolveSlideImage = async (baseName) => {
 export const HeroCarousel = () => {
   const [slides, setSlides] = useState([]);
   const [current, setCurrent] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -78,14 +77,14 @@ export const HeroCarousel = () => {
   }, []);
 
   useEffect(() => {
-    if (isPaused || slides.length <= 1) return;
+    if (slides.length <= 1) return;
 
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
     }, 5500);
 
     return () => clearInterval(timer);
-  }, [isPaused, slides.length]);
+  }, [slides.length]);
 
   const prevSlide = () => {
     setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -99,11 +98,7 @@ export const HeroCarousel = () => {
   if (slides.length === 0) return null;
 
   return (
-    <section
-      className="hero-carousel"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <section className="hero-carousel">
       <div className="hero-viewport">
         <div className="hero-slides-track">
           {slides.map((slide, index) => {

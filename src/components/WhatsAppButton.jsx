@@ -1,7 +1,7 @@
 import React from "react";
 import "./WhatsAppButton.css";
 
-const WHATSAPP_NUMBER = "5493400657226";
+const WHATSAPP_NUMBER = import.meta.env.WHATSAPP_NUMBER;
 const DEFAULT_MESSAGE = "Hola! Quisiera hacer una consulta.";
 
 const WhatsAppButton = ({

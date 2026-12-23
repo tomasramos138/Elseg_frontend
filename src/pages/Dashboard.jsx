@@ -5,24 +5,38 @@ import useVentasCount from "../hooks/useVenta";
 import useProducts from "../hooks/useProducts";
 import "./Dashboard.css";
 
-const QUICK_ACTIONS = [
-  { to: "/products/NuevosProductos", icon: "🛍️", label: "Nuevo Producto" },
-  { to: "/products/GestionProductos", icon: "📊", label: "Gestión productos" },
-  { to: "/products/Categoria", icon: "🏷️", label: "Categoría" },
-];
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/$/, "");
+const getAdminImage = (filename) =>
+  `${API_URL}/public/Otras_imagenes/${encodeURIComponent(filename)}`;
 
-const MAIN_MODULES = [
+const MANAGEMENT_ITEMS = [
+  {
+    to: "/products/GestionProductos",
+    title: "Gestión de Productos",
+    description: "Editá precios, stock, imágenes y descripciones del catálogo.",
+    image: `${API_URL}/public/Otras_imagenes/Gestión de Productos.png`,
+    actionText: "Administrar catálogo",
+  },
+  {
+    to: "/products/Categoria",
+    title: "Categorías",
+    description: "Organizá las familias de productos y sus portadas.",
+    image: `${API_URL}/public/Otras_imagenes/Categorías.png`,
+    actionText: "Ver categorías",
+  },
   {
     to: "/products/ventas",
-    icon: "💰",
     title: "Reporte de Ventas",
-    description: "Analiza y filtra tus ventas",
+    description: "Consultá pedidos, filtrá por fecha y revisá ingresos.",
+    image: `${API_URL}/public/Otras_imagenes/Reporte de Ventas.png`,
+    actionText: "Abrir reportes",
   },
   {
     to: "/products/GestionUsu",
-    icon: "👥",
     title: "Gestión de Usuarios",
-    description: "Administra tu base de usuarios",
+    description: "Administrá clientes registrados y permisos de cuenta.",
+    image: `${API_URL}/public/Otras_imagenes/Gestión de Usuarios.png`,
+    actionText: "Ver usuarios",
   },
 ];
 
@@ -34,22 +48,22 @@ const Dashboard = () => {
 
   const metrics = [
     {
-      icon: "👥",
-      title: "Clientes",
+      label: "Clientes registrados",
+      detail: "Base total de cuentas activas",
       value: clientesCount,
       isLoading: isClientesLoading,
       isError: isClientesError,
     },
     {
-      icon: "📦",
-      title: "Stock Total",
-      value: totalStock?.toLocaleString(),
+      label: "Stock total",
+      detail: "Unidades disponibles en catálogo",
+      value: totalStock?.toLocaleString("es-AR"),
       isLoading: isStockLoading,
       isError: isStockError,
     },
     {
-      icon: "💰",
-      title: "Cantidad de Ventas",
+      label: "Ventas realizadas",
+      detail: "Operaciones acumuladas",
       value: ventasCount,
       isLoading: isVentasLoading,
       isError: isVentasError,
@@ -58,58 +72,68 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-page">
-      <div className="dashboard-header">
-        <h1>Panel de control</h1>
-        <p>Bienvenido nuevamente, {user?.name || "Usuario"}!</p>
-      </div>
+      <header className="dashboard-header">
+        <div>
+          <span className="dashboard-eyebrow">Administración · ELSEG</span>
+          <h1>Panel de control</h1>
+          <p>Hola, {user?.name || "Administrador"}. Resumen general de la tienda y accesos de gestión.</p>
+        </div>
 
-      <div className="dashboard-grid">
-        <section className="metrics-section">
-          <h2 className="section-title">Resumen General</h2>
-          <div className="metrics-grid">
-            {metrics.map(({ icon, title, value, isLoading, isError }) => (
-              <div key={title} className="metric-card">
-                <div className="metric-icon">{icon}</div>
-                <div className="metric-content">
-                  <h3>{title}</h3>
-                  {isLoading ? (
-                    <div className="spinner" />
-                  ) : (
-                    <p className="metric-value">{isError ? "Error" : value}</p>
-                  )}
-                </div>
+        <Link to="/products/NuevosProductos" className="dashboard-primary-btn">
+          + Nuevo producto
+        </Link>
+      </header>
+
+      {/* Sección de información para el administrador */}
+      <section className="admin-info-section">
+        <div className="section-head">
+          <h2>Información general</h2>
+        </div>
+
+        <div className="metrics-grid">
+          {metrics.map(({ label, detail, value, isLoading, isError }) => (
+            <div key={label} className="metric-card">
+              <span className="metric-label">{label}</span>
+              {isLoading ? (
+                <div className="spinner" />
+              ) : (
+                <p className="metric-value">{isError ? "Sin datos" : value ?? 0}</p>
+              )}
+              <span className="metric-detail">{detail}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Resto de las opciones */}
+      <section className="admin-modules-section">
+        <div className="section-head">
+          <h2>Gestión de la tienda</h2>
+        </div>
+
+        <div className="modules-grid">
+          {MANAGEMENT_ITEMS.map(({ to, title, description, image, actionText }) => (
+            <Link key={to} to={to} className="module-card">
+              <div className="module-img-wrap">
+                <img
+                  src={image}
+                  alt={title}
+                  className="module-img"
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
               </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="quick-actions-section">
-          <h2 className="section-title">Acciones Rápidas</h2>
-          <div className="actions-grid">
-            {QUICK_ACTIONS.map(({ to, icon, label }) => (
-              <Link key={to} to={to} className="action-card">
-                <span className="action-icon">{icon}</span>
-                <span className="action-label">{label}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="modules-section">
-          <h2 className="section-title">Módulos Principales</h2>
-          <div className="modules-grid">
-            {MAIN_MODULES.map(({ to, icon, title, description }) => (
-              <Link key={to} to={to} className="module-card">
-                <span className="action-icon">{icon}</span>
-                <div className="module-content">
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </div>
+              <div className="module-body">
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <span className="module-link-text">{actionText} →</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };

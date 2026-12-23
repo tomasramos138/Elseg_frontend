@@ -142,7 +142,7 @@ const Register = () => {
                     return true;
                   },
                 })}
-                placeholder="Ej: 3400657226"
+                placeholder="Ingresá tu número"
                 autoComplete="tel-national"
               />
             </div>

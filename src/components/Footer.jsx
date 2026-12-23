@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import useCategoria from '../hooks/useCategoria';
 import './Footer.css';
 
+const WHATSAPP_NUMBER = import.meta.env.WHATSAPP_NUMBER;
+const WHATSAPP_DISPLAY = import.meta.env.WHATSAPP_DISPLAY;
+
 export const Footer = () => {
   const { categorias } = useCategoria();
 
@@ -15,7 +18,7 @@ export const Footer = () => {
             Más de 15 años ofreciendo calidad y variedad. Venta por mayor y menor con atención personalizada.
           </p>
           <div className="footer-contact-info">
-            <p>WhatsApp 3400 657226</p>
+            <p>WhatsApp {WHATSAPP_DISPLAY}</p>
             <p>ventas@elseg.com.ar</p>
             <p>Dr. Begnis 1500 - Parque Empresarial Constitución - Villa Constitución, Santa Fe, Argentina.</p>
           </div>
@@ -44,7 +47,7 @@ export const Footer = () => {
         <div className="footer-col">
           <h4>Ayuda</h4>
           <ul>
-            <li><a href="https://wa.me/5493400657226" target="_blank" rel="noreferrer">Consultas por WhatsApp</a></li>
+            <li><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">Consultas por WhatsApp</a></li>
             <li><Link to="/profile">Mi cuenta</Link></li>
             <li><Link to="/products">Catálogo</Link></li>
           </ul>
